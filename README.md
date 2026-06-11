@@ -80,9 +80,11 @@ PostgreSQL command pool → Python composer / command-picker skill → FastAPI A
 | `.claude/skills/` | `command-picker` and `attack-story-writer` skill definitions |
 | `frontend/` | React + Vite + TypeScript + Tailwind UI (port 5173, proxies `/api` → `:8000`) |
 | `run.command` | One-click launcher for all three tiers |
+| `scripts/` | Standalone utilities for building and transforming the command pool |
+| `examples/` | Example API/CLI requests and sample output CSVs |
 | `tests/` | Unit tests for the composer, picker, exporters, config, models, CLI, and DB source |
 
-See `INTEGRATION.md` for the full architecture and Red/Blue integration details.
+See `docs/INTEGRATION.md` for the full architecture and Red/Blue integration details.
 
 ---
 
@@ -138,6 +140,29 @@ To enable LLM-driven generation, copy `.env.example` and configure the Azure Ope
 | `POST /api/generate` | `{ scenarios: string[], os_profile: "linux"\|"windows", seed? }` → `{ story, scenario, totals, rows[{process_name, command_line, label, attack_type}], malicious[...] }` — exactly 20 malicious + 200 benign, blended |
 
 > `attack_type` is for UI display only; it (and `label`) are stripped from the Blue Team's scored CSV.
+
+---
+
+## Project Structure
+
+```
+attackGen/
+├── api.py                  # FastAPI entry point (uvicorn api:app)
+├── story.py                # Attack-story generation (skill-backed + fallback)
+├── scenario_profiles.py    # Kill-chain phase weights per scenario
+├── run.command             # One-click launcher (DB + backend + frontend)
+├── docker-compose.yml      # PostgreSQL service
+├── attackgen/              # Core package: composer, models, config, exporters, CLI
+├── backend/                # Scenario catalog + skill-driven picker/generator
+├── frontend/               # React + Vite + TypeScript + Tailwind UI
+├── sql/                    # Schema + sample Linux command pool
+├── data/                   # CSV command pools used as the picker fallback
+├── scripts/                # Command-pool build/transform utilities
+├── examples/               # Sample requests (JSON) and output CSVs
+├── docs/                   # Integration guide, bootcamp brief, design docs
+├── .claude/skills/         # command-picker + attack-story-writer skills
+└── tests/                  # Unit test suite
+```
 
 ---
 

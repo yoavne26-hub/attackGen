@@ -2,7 +2,7 @@
 
 Usage::
 
-    python -m attackgen.cli --request sample_request.json --output-dir outputs
+    python -m attackgen.cli --request examples/sample_request.json --output-dir outputs
 
 PostgreSQL connection settings are read from ``DATABASE_URL`` or the
 ``POSTGRES_*`` environment variables, or passed with ``--database-url``. The CLI

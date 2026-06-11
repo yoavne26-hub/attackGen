@@ -3,7 +3,7 @@
 # Do not use these values anywhere real.
 #
 #   docker compose up -d
-#   python -m attackgen.cli --request sample_request.json --output-dir outputs
+#   python -m attackgen.cli --request examples/sample_request.json --output-dir outputs
 #
 # The schema and sample seed are applied automatically on first start via the
 # docker-entrypoint-initdb.d hook.
